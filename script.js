@@ -6,7 +6,7 @@
   var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ESC[c]; }); }
   function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
-  function dims(w) { return w.size.w + ' x ' + w.size.h + ' in'; }
+  function dims(w) { return w.size.w + ' \u00d7 ' + w.size.h + ' in'; }
   function workUrl(w) { return 'work.html?id=' + encodeURIComponent(w.id); }
 
   function lum(hex) {
@@ -14,12 +14,12 @@
     var c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
     return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
   }
-  /* Buttons and the colored band take the darkest pigment of the painting in view,
-     as long as white text stays readable on it. */
+  /* Buttons and tinted panels take the deepest / middle pigment of the painting in view,
+     as long as white text stays readable (WCAG 4.5:1) on --deep. */
   function inkPage(w) {
-    var p = ((w && w.pigments) || []).slice().sort(function (a, b) { return lum(a.hex) - lum(b.hex); })[0];
-    if (p && 1.05 / (lum(p.hex) + 0.05) >= 4.5) document.documentElement.style.setProperty('--deep', p.hex);
     var sorted = ((w && w.pigments) || []).slice().sort(function (a, b) { return lum(a.hex) - lum(b.hex); });
+    var p = sorted[0];
+    if (p && 1.05 / (lum(p.hex) + 0.05) >= 4.5) document.documentElement.style.setProperty('--deep', p.hex);
     if (sorted.length) document.documentElement.style.setProperty('--mid', sorted[Math.floor(sorted.length / 2)].hex);
   }
   /* "Loading the palette": brush each group of swatches in when it scrolls into view. */
@@ -39,7 +39,8 @@
     return out.join('<br>');
   }
   function img(w, cls, eager) {
-    return '<img class="painting ' + (cls || '') + '" src="' + esc(w.image) + '" alt="' + esc(w.alt) + '" width="' + w.size.w * 50 + '" height="' + w.size.h * 50 + '"' + (eager === true ? ' fetchpriority="high"' : eager === 'now' ? '' : ' loading="lazy" decoding="async"') + '>';
+    var extra = (w.frame === 'cutout' ? ' is-cutout' : '');
+    return '<img class="painting ' + (cls || '') + extra + '" src="' + esc(w.image) + '" alt="' + esc(w.alt) + '" width="' + w.size.w * 50 + '" height="' + w.size.h * 50 + '"' + (eager === true ? ' fetchpriority="high"' : eager === 'now' ? '' : ' loading="lazy" decoding="async"') + '>';
   }
   function swatches(w) {
     return '<ul class="swatches" aria-label="Paint colors used in ' + esc(w.title) + '">' + (w.pigments || []).map(function (p, i) {
@@ -67,18 +68,6 @@
   var strip = $('.preview'); if (strip && SITE.preview) strip.hidden = false;
   var ig = $('[data-instagram]'); if (ig && SITE.instagram) { ig.href = SITE.instagram; ig.hidden = false; }
   var yr = $('[data-year]'); if (yr) yr.textContent = new Date().getFullYear();
-
-  /* home */
-  var hero = $('#hero-piece');
-  if (hero && WORKS.length) {
-    var f = WORKS[0];
-    inkPage(f);
-    hero.innerHTML = '<a class="hero-art" style="--ar:' + (f.size.w / f.size.h) + '" href="' + workUrl(f) + '" aria-label="' + esc(f.title) + '">' + img(f, '', true) + '</a>' + swatches(f) +
-      '<div class="hero-info"><h2>' + esc(f.title) + '</h2><p class="muted">' + esc(f.medium) + ', ' + dims(f) + '</p>' +
-      '<p class="price">' + priceLines(f) + '</p><a class="button" href="' + workUrl(f) + '">View painting</a></div>';
-    var recent = $('#recent');
-    if (recent) recent.innerHTML = WORKS.slice(1, 6).map(function (x) { return card(x); }).join('');
-  }
 
   /* paintings page */
   var all = $('#all-works');
@@ -124,24 +113,61 @@
       }
       if (w.prints && w.prints.length) {
         buy += '<div class="buy-row"><h2>Prints</h2><label class="visually-hidden" for="print-size">Print size</label><select id="print-size">' +
-          w.prints.map(function (p, i) { return '<option value="' + i + '">' + esc(p.size) + ', ' + money(p.price) + '</option>'; }).join('') +
+          w.prints.map(function (p, i) { return '<option value="' + i + '">' + esc(p.size.replace(/ x /g, ' \u00d7 ')) + ', ' + money(p.price) + '</option>'; }).join('') +
           '</select><span id="print-buy"></span></div>';
       }
       if (!buy) buy = '<div class="buy-row"><p class="sold">Not for sale right now.</p></div>';
+
       /* scale drawing: units are inches, the sofa is 84 in wide */
       var px = 70 - w.size.w / 2, py = 54 - w.size.h;
+      var frameRect = (w.frame === 'cutout' || w.frame === 'self') ? '' : '<rect x="' + (px - 0.8) + '" y="' + (py - 0.8) + '" width="' + (w.size.w + 1.6) + '" height="' + (w.size.h + 1.6) + '" fill="#1B1A19" filter="url(#scale-shadow)"/>';
       var scale = py < 4 ? '' : '<figure class="scale"><svg viewBox="0 0 140 100" role="img" aria-label="' + esc(w.title) + ' drawn to scale above a seven foot sofa">' +
-        '<line x1="0" y1="96" x2="140" y2="96" stroke="currentColor" stroke-width=".4"/>' +
-        '<g fill="none" stroke="currentColor" stroke-width=".5"><rect x="28" y="64" width="84" height="18" rx="2"/><rect x="24" y="72" width="8" height="22" rx="2"/><rect x="108" y="72" width="8" height="22" rx="2"/><rect x="32" y="80" width="76" height="12" rx="1.5"/><line x1="70" y1="80" x2="70" y2="92"/><line x1="34" y1="92" x2="34" y2="96"/><line x1="106" y1="92" x2="106" y2="96"/></g>' +
-        '<image href="' + esc(w.image) + '" x="' + px + '" y="' + py + '" width="' + w.size.w + '" height="' + w.size.h + '" preserveAspectRatio="none"/>' +
-        '</svg><figcaption>The original to scale, above a 7 foot sofa.</figcaption></figure>';
-      workEl.innerHTML = '<div class="work-figure">' + img(w, '', true) + '<h2>Mixed from</h2>' + swatches(w) + '</div><div class="work-info">' +
+        '<defs><filter id="scale-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.2" flood-opacity="0.28"/></filter></defs>' +
+        '<line x1="0" y1="96" x2="140" y2="96" stroke="currentColor" stroke-width=".4" opacity=".6"/>' +
+        '<g fill="none" stroke="currentColor" stroke-width=".55" opacity=".78"><rect x="28" y="64" width="84" height="18" rx="1.5"/><rect x="24" y="72" width="8" height="22" rx="1.5"/><rect x="108" y="72" width="8" height="22" rx="1.5"/><rect x="32" y="80" width="76" height="12" rx="1"/><line x1="70" y1="80" x2="70" y2="92"/><line x1="34" y1="92" x2="34" y2="96"/><line x1="106" y1="92" x2="106" y2="96"/></g>' +
+        frameRect +
+        '<image href="' + esc(w.image) + '" x="' + px + '" y="' + py + '" width="' + w.size.w + '" height="' + w.size.h + '" preserveAspectRatio="none"' + (frameRect ? '' : ' filter="url(#scale-shadow)"') + '/>' +
+        '</svg><figcaption>The original (' + dims(w) + ') to scale, above a 7 foot sofa.</figcaption></figure>';
+
+      var inGallery = (SITE.rooms || []).indexOf(w.subject) !== -1;
+      var galleryLink = inGallery
+        ? '<a class="work-text-action" href="index.html#work=' + encodeURIComponent(w.id) + '">View in 3D room</a>'
+        : '';
+
+      workEl.innerHTML = '<div class="work-figure">' +
+        '<button type="button" class="work-zoom-trigger" id="open-lightbox" aria-label="View ' + esc(w.title) + ' full screen">' + img(w, '', true) + '</button>' +
+        '<div class="work-figure-bar"><div class="work-figure-actions"><button type="button" class="work-text-action" id="open-lightbox-btn">Inspect close up</button>' + galleryLink + '</div></div>' +
+        '<h2>Mixed from</h2>' + swatches(w) + '</div><div class="work-info">' +
         '<div><h1>' + esc(w.title) + '</h1><p class="muted">' + esc(w.medium) + ', ' + dims(w) + ', ' + esc(w.year) + '</p></div>' +
         '<div class="buy">' + buy + '<p class="buy-note">' + (hasLink ? 'Secure checkout by Stripe. ' : '') + '<a href="policies.html">Shipping and returns</a></p></div>' +
         (w.story ? '<p>' + esc(w.story) + '</p>' : '') + scale + '</div>';
+
+      /* Close-up inspection lightbox */
+      var lb = document.createElement('div');
+      lb.className = 'lightbox';
+      lb.hidden = true;
+      lb.setAttribute('role', 'dialog');
+      lb.setAttribute('aria-modal', 'true');
+      lb.setAttribute('aria-label', w.title + ' close-up view');
+      lb.innerHTML = '<div class="lightbox-head"><div><span class="lightbox-title">' + esc(w.title) + '</span><span class="lightbox-meta">' + esc(w.medium) + ', ' + dims(w) + '</span></div>' +
+        '<button type="button" class="lightbox-close">Close</button></div>' +
+        '<div class="lightbox-stage"><img src="' + esc(w.image) + '" alt="' + esc(w.alt) + '"></div>' +
+        '<div class="lightbox-chips" aria-hidden="true">' + (w.pigments || []).map(function (p) { return '<span style="--c:' + esc(p.hex) + '"></span>'; }).join('') + '</div>';
+      document.body.appendChild(lb);
+
+      var closeBtn = lb.querySelector('.lightbox-close');
+      var lastFocus = null;
+      var openLb = function () { lastFocus = document.activeElement; lb.hidden = false; document.body.style.overflow = 'hidden'; closeBtn.focus(); };
+      var closeLb = function () { lb.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
+      $('#open-lightbox').addEventListener('click', openLb);
+      $('#open-lightbox-btn').addEventListener('click', openLb);
+      closeBtn.addEventListener('click', closeLb);
+      lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lightbox-stage')) closeLb(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+
       var sel = $('#print-size');
       if (sel) {
-        var drawPrint = function () { var p = w.prints[+sel.value]; $('#print-buy').innerHTML = buyButton(w, 'the ' + p.size + ' print', p.price, p.link); };
+        var drawPrint = function () { var p = w.prints[+sel.value]; $('#print-buy').innerHTML = buyButton(w, 'the ' + p.size.replace(/ x /g, ' \u00d7 ') + ' print', p.price, p.link); };
         sel.addEventListener('change', drawPrint); drawPrint();
       }
       var more = $('#more');
@@ -149,7 +175,7 @@
     }
   }
 
-  /* sample sales copy on the home page comes from the catalog file so it gets reviewed with everything else */
+  /* sample sales copy comes from the catalog file so it gets reviewed with everything else */
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (el) { var t = SITE[el.getAttribute('data-copy')]; if (t) el.textContent = t; });
 
   /* contact form */

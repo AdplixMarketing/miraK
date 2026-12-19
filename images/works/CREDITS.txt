@@ -1,0 +1,2 @@
+Original artwork photographs by Mira K, straightened, perspective-corrected, and cleaned for web and 3D gallery display.
+Titles, dimensions, and prices in data/works.js remain placeholders until confirmed with the artist.

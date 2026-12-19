@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mira K | Gallery</title>
-<meta name="description" content="Walk through the gallery of Mira K: landscapes, portraits and icons, with originals and prints for sale directly from the artist.">
+<meta name="description" content="Walk through the 3D gallery of Mira K: landscapes, portraits and icons, with originals and prints for sale directly from the artist.">
 <meta property="og:title" content="Mira K | Gallery">
-<meta property="og:description" content="Walk through the gallery of Mira K: landscapes, portraits and icons, with originals and prints for sale directly from the artist.">
+<meta property="og:description" content="Walk through the 3D gallery of Mira K: landscapes, portraits and icons, with originals and prints for sale directly from the artist.">
 <meta property="og:type" content="website">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.className = "js";</script>
 </head>
-<body class="is-gallery">
-<p class="preview" hidden>Preview site. The artwork, prices and text shown here are samples.</p>
+<body class="is-gallery is-evening">
+<p class="preview" hidden>Preview site. Artwork by Mira K — titles, dimensions and prices are placeholders until confirmed.</p>
 <header class="wrap site-head">
   <a class="wordmark" href="index.html" data-artist>Mira K</a>
   <nav class="site-nav" aria-label="Main"><a href="index.html" aria-current="page">Gallery</a><a href="paintings.html">Paintings</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
@@ -23,18 +23,42 @@
 <main>
 
 <h1 class="visually-hidden">Mira K gallery</h1>
-<section class="gallery" aria-label="Walk-through gallery">
-  <canvas id="gallery-canvas" tabindex="0" aria-label="3D gallery room. Drag or use the left and right arrow keys to look around. The paintings in this room are listed after the room buttons."></canvas>
+<section class="gallery is-dim" aria-label="Walk-through gallery">
+  <canvas id="gallery-canvas" tabindex="0" aria-label="3D gallery room. Drag or use the left and right arrow keys to look around. Click a painting or doorway to move."></canvas>
   <div class="gallery-veil" aria-hidden="true"></div>
-  <p class="gallery-loading">Loading the gallery</p>
-  <p class="gallery-hint">Drag to look around. Click a painting or a doorway.</p>
-  <div class="gallery-panel" hidden>
+  <div class="gallery-loading" aria-live="polite">
+    <span class="gallery-loading-bar" aria-hidden="true"></span>
+    <p>Preparing the gallery</p>
+  </div>
+  <p class="gallery-hint">Drag to look around · Click any painting or doorway</p>
+  <p class="gallery-hover" aria-hidden="true" hidden></p>
+
+  <div class="gallery-panel" hidden role="region" aria-label="Selected painting">
+    <div class="gallery-panel-top">
+      <span class="gallery-panel-count"></span>
+      <div class="gallery-panel-nav">
+        <button class="gallery-icon-btn gallery-prev" type="button" aria-label="Previous painting">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+        </button>
+        <button class="gallery-icon-btn gallery-next" type="button" aria-label="Next painting">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+        </button>
+      </div>
+    </div>
     <h2></h2>
     <p class="gallery-panel-meta muted"></p>
+    <div class="gallery-panel-pigments" aria-label="Pigments used in this painting"></div>
     <div class="gallery-panel-price price"></div>
-    <div class="gallery-panel-actions"><a class="button" href="paintings.html">View painting</a><button class="button button--quiet gallery-panel-close" type="button">Step back</button></div>
+    <div class="gallery-panel-actions">
+      <a class="button gallery-panel-cta" href="paintings.html">View painting</a>
+      <button class="button button--quiet gallery-panel-close" type="button">Step back</button>
+    </div>
   </div>
-  <nav class="gallery-rooms" aria-label="Rooms"></nav>
+
+  <div class="gallery-controls">
+    <nav class="gallery-rooms" aria-label="Gallery rooms"></nav>
+  </div>
+
   <p class="visually-hidden gallery-status" role="status"></p>
   <ul class="visually-hidden gallery-list" aria-label="Paintings in this room"></ul>
   <div class="gallery-flat">
