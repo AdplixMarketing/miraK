@@ -20,7 +20,8 @@
               colors the buttons on that painting's page.
     story     a few sentences from the artist about the piece
     original  price in dollars, sold true or false, and the Stripe Payment Link
-              (remove the whole "original" block if only prints are for sale)
+              (remove the whole "original" block if only prints or requests are offered)
+    byRequest true if the original is not for direct sale, but can be painted again on request
     prints    list of print sizes, each with a price and its own Stripe Payment Link
               (use [] if there are no prints)
 
@@ -41,13 +42,14 @@ window.SITE = {
 
   // Short curatorial wall notes shown inside each 3D room.
   roomNotes: {
-    Landscapes: "Mountain meadows, quiet valleys, autumn ridges, and studio still lifes painted in oil from nature and memory.",
-    Portraits: "Intimate portraits of cherished companions and family, built patiently in soft layered oil brushwork.",
-    Icons: "Traditional Orthodox iconography in gold leaf, tempera, and oil on panel, including hand-carved wooden icon frames."
+    Landscapes: "Mountain meadows, quiet valleys, autumn ridges, and studio still lifes in oil and pastel from nature and memory.",
+    Portraits: "Intimate portraits of cherished companions and family, rendered patiently in oil and pastel.",
+    Icons: "Traditional Orthodox iconography in gold leaf, tempera, and oil on panel and canvas, including hand-carved wooden icon frames."
   },
 
   // SAMPLE SALES CLAIMS. Confirm each one with the artist or rewrite it before launch.
   originalNote: "One of a kind and signed by the artist.",
+  requestNote: "Not available for direct purchase — this piece can be painted again for you on request.",
   originalsBlurb: "Each original is the one and only. It is signed, packed by hand and shipped insured. Once it sells, it is gone.",
   printsBlurb: "Many paintings also come as prints in a few sizes, made on heavy archival paper so the colors hold for decades."
 };
@@ -84,7 +86,7 @@ window.WORKS = [
     title: "Autumn Highland Meadow",
     year: 2025,
     subject: "Landscapes",
-    medium: "Oil on canvas",
+    medium: "Pastel",
     size: { w: 24, h: 18 },
     frame: "charcoal",
     image: "images/works/autumn-highland-meadow.jpg",
@@ -97,18 +99,15 @@ window.WORKS = [
       { name: "Cerulean gray", hex: "#A5BED0" }
     ],
     story: "Late-season grasses turning fiery rust and gold across the high flats, bordered by pale wildflowers under a quiet mountain sky.",
-    original: { price: 1400, sold: false, link: "" },
-    prints: [
-      { size: "12 x 9 in", price: 45, link: "" },
-      { size: "16 x 12 in", price: 75, link: "" }
-    ]
+    byRequest: true,
+    prints: []
   },
   {
     id: "mountain-cabin-peak",
     title: "Cabin Beneath the Snow Peak",
     year: 2025,
     subject: "Landscapes",
-    medium: "Oil on canvas",
+    medium: "Pastel",
     size: { w: 24, h: 18 },
     frame: "charcoal",
     image: "images/works/mountain-cabin-peak.jpg",
@@ -121,11 +120,8 @@ window.WORKS = [
       { name: "Snow tint", hex: "#B8D7E7" }
     ],
     story: "A small timber homestead perched along a steep wildflower pasture in the shadow of a granite massif.",
-    original: { price: 1350, sold: false, link: "" },
-    prints: [
-      { size: "12 x 9 in", price: 45, link: "" },
-      { size: "16 x 12 in", price: 75, link: "" }
-    ]
+    byRequest: true,
+    prints: []
   },
   {
     id: "black-stallion-dusk",
@@ -230,7 +226,7 @@ window.WORKS = [
     title: "Young Man in White",
     year: 2024,
     subject: "Portraits",
-    medium: "Oil on canvas",
+    medium: "Pastel",
     size: { w: 12, h: 16 },
     frame: "charcoal",
     image: "images/works/portrait-white-tee.jpg",
@@ -243,7 +239,7 @@ window.WORKS = [
       { name: "Light sienna", hex: "#B99C8B" }
     ],
     story: "An intimate portrait study focused on gentle skin tones and calm studio light.",
-    original: { price: 750, sold: true, link: "" },
+    byRequest: true,
     prints: []
   },
   {
@@ -251,7 +247,7 @@ window.WORKS = [
     title: "Portrait in Pale Blue",
     year: 2024,
     subject: "Portraits",
-    medium: "Oil on canvas",
+    medium: "Pastel",
     size: { w: 12, h: 16 },
     frame: "charcoal",
     image: "images/works/portrait-blue-polo.jpg",
@@ -264,7 +260,7 @@ window.WORKS = [
       { name: "Pale azure", hex: "#9CB6D0" }
     ],
     story: "Built in cool slate blues and warm flesh tones to echo the clarity of the sitter's gaze.",
-    original: { price: 750, sold: true, link: "" },
+    byRequest: true,
     prints: []
   },
 
@@ -287,7 +283,7 @@ window.WORKS = [
       { name: "23k gold leaf", hex: "#F6DB87" }
     ],
     story: "Christ Pantocrator painted in traditional Byzantine layers over genuine gold leaf, set into a hand-carved arched wooden iconostasis frame.",
-    original: { price: 2200, sold: false, link: "" },
+    byRequest: true,
     prints: []
   },
   {
@@ -308,7 +304,7 @@ window.WORKS = [
       { name: "Warm ochre", hex: "#C69A79" }
     ],
     story: "The Mother of God and Christ Child illuminated by a radiant sky-blue aureole, pearl-beaded crowns, and gold-embroidered drapery.",
-    original: { price: 2400, sold: false, link: "" },
+    byRequest: true,
     prints: [
       { size: "12 x 16 in", price: 65, link: "" }
     ]
@@ -318,7 +314,7 @@ window.WORKS = [
     title: "The White Angel (St. Archangel Gabriel)",
     year: 2025,
     subject: "Icons",
-    medium: "Acrylic and gold pigment on canvas",
+    medium: "Oil on canvas",
     size: { w: 20, h: 20 },
     frame: "walnut",
     image: "images/works/white-angel-gabriel.jpg",
@@ -331,11 +327,8 @@ window.WORKS = [
       { name: "Chalk white", hex: "#DDE6EA" }
     ],
     story: "Inspired by the celebrated 13th-century White Angel fresco of Mileševa Monastery, painted in crisp luminous whites, ochre masonry, and deep fresco blue.",
-    original: { price: 1650, sold: false, link: "" },
-    prints: [
-      { size: "12 x 12 in", price: 55, link: "" },
-      { size: "16 x 16 in", price: 85, link: "" }
-    ]
+    byRequest: true,
+    prints: []
   },
   {
     id: "archangel-michael",
@@ -355,7 +348,7 @@ window.WORKS = [
       { name: "Pale gold leaf", hex: "#F9F6CA" }
     ],
     story: "Archangel Michael rendered in luminous crimson and gold leaf, framed within a hand-carved walnut grape-and-vine crest.",
-    original: { price: 2100, sold: false, link: "" },
+    byRequest: true,
     prints: []
   },
   {
@@ -376,10 +369,8 @@ window.WORKS = [
       { name: "Omophorion chalk", hex: "#C8C0BC" }
     ],
     story: "St. Nicholas holding the jeweled Gospel book, built in fine translucent glazes over a luminous warm gold panel.",
-    original: { price: 1450, sold: false, link: "" },
-    prints: [
-      { size: "8 x 12 in", price: 45, link: "" }
-    ]
+    byRequest: true,
+    prints: []
   },
   {
     id: "saint-john-the-baptist",
@@ -399,10 +390,8 @@ window.WORKS = [
       { name: "Gold highlight", hex: "#C6C39F" }
     ],
     story: "St. John the Forerunner holding the inscribed scroll of repentance, uniting deep ultramarine folds with warm terracotta highlights.",
-    original: { price: 1500, sold: false, link: "" },
-    prints: [
-      { size: "9 x 15 in", price: 50, link: "" }
-    ]
+    byRequest: true,
+    prints: []
   },
   {
     id: "saint-george-dragon",
@@ -422,9 +411,7 @@ window.WORKS = [
       { name: "Steed ivory", hex: "#C9C0B6" }
     ],
     story: "A dramatic narrative icon of St. George on a white charger emerging against stormy skies and rocky cliffs.",
-    original: { price: 1750, sold: false, link: "" },
-    prints: [
-      { size: "12 x 18 in", price: 60, link: "" }
-    ]
+    byRequest: true,
+    prints: []
   }
 ];

@@ -35,6 +35,7 @@
   function priceLines(w) {
     var out = [], mp = minPrint(w);
     if (w.original) out.push(w.original.sold ? '<span class="sold">Original sold</span>' : 'Original ' + money(w.original.price));
+    else if (w.byRequest) out.push('<span class="sold">Painted by request</span>');
     if (mp !== null) out.push('Prints from ' + money(mp));
     return out.join('<br>');
   }
@@ -61,6 +62,10 @@
     var label = (link ? 'Buy ' : 'Ask to buy ') + what + ' for ' + money(price);
     var href = link || 'contact.html?piece=' + encodeURIComponent(w.id) + '&want=' + encodeURIComponent(what);
     return '<a class="button" href="' + esc(href) + '">' + esc(label) + '</a>';
+  }
+  function requestButton(w) {
+    var href = 'contact.html?piece=' + encodeURIComponent(w.id) + '&want=request';
+    return '<a class="button" href="' + esc(href) + '">Request this painting</a>';
   }
 
   /* shared chrome */
@@ -110,6 +115,10 @@
         buy += '<div class="buy-row"><h2>The original</h2>' + (w.original.sold
           ? '<p class="sold">Sold. This one has gone to its new home.</p>'
           : '<p class="buy-note">' + esc(SITE.originalNote || 'One of a kind.') + '</p>' + buyButton(w, 'the original', w.original.price, w.original.link)) + '</div>';
+      } else if (w.byRequest) {
+        buy += '<div class="buy-row"><h2>Painted by request</h2><p class="buy-note">' +
+          esc(SITE.requestNote || 'Not available for direct purchase — this piece can be painted again for you on request.') +
+          '</p>' + requestButton(w) + '</div>';
       }
       if (w.prints && w.prints.length) {
         buy += '<div class="buy-row"><h2>Prints</h2><label class="visually-hidden" for="print-size">Print size</label><select id="print-size">' +
@@ -185,7 +194,10 @@
     if (piece) {
       inkPage(piece);
       var want = q.get('want') || 'a piece';
-      if (/original/.test(want) && piece.original && piece.original.sold) {
+      if (want === 'request' || (piece.byRequest && !/print/i.test(want))) {
+        form.elements.message.value = 'Hi, I would like to request "' + piece.title + '" (' + piece.medium + ') to be painted again.\n\nPreferred size (if different from ' + dims(piece) + '): \nMy shipping city and state: ';
+        $('#contact-lead').textContent = 'Send this request and you will get a reply with timeline, pricing, and shipping details.';
+      } else if (/original/.test(want) && piece.original && piece.original.sold) {
         form.elements.message.value = 'Hi, I see the original of "' + piece.title + '" has sold. I would like to ask about prints or similar paintings.';
         $('#contact-lead').textContent = 'The original of this painting has sold. Ask about prints or similar work below.';
       } else {

@@ -332,6 +332,7 @@ body.is-gallery.is-evening {
 
 .gallery-panel h2 { font-size: 1.5rem; line-height: 1.08; }
 .gallery-panel .muted { color: #4E5A55; font-size: .9375rem; margin-top: var(--s1); }
+.gallery-panel .sold { color: #4E5A55; }
 .gallery-panel-pigments { display: flex; gap: 3px; margin-top: var(--s4); }
 .gallery-panel-pigments span { flex: 1; height: .55rem; background: var(--c); box-shadow: inset 0 0 0 1px rgb(28 36 33 / .16); }
 .gallery-panel .price { margin-block: var(--s3) var(--s4); font-size: 1rem; }
