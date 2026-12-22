@@ -150,6 +150,7 @@ window.WORKS = [
       { name: "Light sienna", hex: "#B99C8B" }
     ],
     story: "An intimate portrait study focused on gentle skin tones and calm studio light.",
+    original: { sold: true },
     prints: []
   },
   {
@@ -170,6 +171,7 @@ window.WORKS = [
       { name: "Pale azure", hex: "#9CB6D0" }
     ],
     story: "Built in cool slate blues and warm flesh tones to echo the clarity of the sitter's gaze.",
+    original: { sold: true },
     prints: []
   },
 
@@ -328,6 +330,7 @@ window.WORKS = [
       { name: "Steed ivory", hex: "#C9C0B6" }
     ],
     story: "A dramatic narrative icon of St. George on a white charger emerging against stormy skies and rocky cliffs.",
+    original: { sold: true },
     prints: []
   }
 ];
