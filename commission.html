@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commissions | Mira K</title>
+<meta name="description" content="Commission a painting of your own from Mira K: portraits, pets, landscapes and icons.">
+<meta property="og:title" content="Commissions | Mira K">
+<meta property="og:description" content="Commission a painting of your own from Mira K: portraits, pets, landscapes and icons.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+<p class="preview" hidden>Preview site. Artwork by Mira K — titles, dimensions and prices are placeholders until confirmed.</p>
+<header class="wrap site-head">
+  <a class="wordmark" href="index.html" data-artist>Mira K</a>
+  <nav class="site-nav" aria-label="Main"><a href="index.html">Gallery</a><a href="paintings.html">Paintings</a><a href="commission.html" aria-current="page">Commissions</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="wrap page-head narrow">
+  <h1>Commission a painting</h1>
+  <p class="muted" id="contact-lead" style="margin-top:1rem">Have a painting of your own made by the artist: a portrait, a pet, a landscape or an icon. Describe what you have in mind and you will get a reply by email with a price. Nothing is charged when you send this form.</p>
+  <form id="contact-form" novalidate style="margin-top:2rem">
+    <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error"><p class="field-error" id="name-error" hidden></p></div>
+    <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error"><p class="field-error" id="email-error" hidden></p></div>
+    <div class="field"><label for="kind">What would you like painted?</label><select id="kind" name="kind"><option>Portrait of a person</option><option>Pet portrait</option><option>Landscape</option><option>Icon</option><option>Something else</option></select></div>
+    <div class="field"><label for="size">Size, if you know it</label><input type="text" id="size" name="size" placeholder="For example 18 x 24 in"></div>
+    <div class="field"><label for="message">Tell her about the painting</label><textarea id="message" name="message" aria-describedby="message-error"></textarea><p class="field-error" id="message-error" hidden></p></div>
+    <div class="visually-hidden" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    <button class="button" type="submit">Send commission request</button>
+    <p class="form-status" id="form-status" role="status"></p>
+  </form>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <p>&copy; <span data-year>2026</span> <span data-artist>Mira K</span>. All artwork is the artist's own.</p>
+    <nav aria-label="Footer"><a href="paintings.html">Paintings</a><a href="commission.html">Commissions</a><a href="policies.html">Shipping and returns</a><a href="contact.html">Contact</a><a href="#" data-instagram hidden rel="noopener">Instagram</a></nav>
+  </div>
+</footer>
+<script src="data/works.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

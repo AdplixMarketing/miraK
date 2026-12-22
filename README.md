@@ -24,18 +24,20 @@ Until a link is pasted in, the button says "Ask to buy" and opens the contact fo
 
 **Mark an original as sold**: change `sold: false` to `sold: true`.
 
-**Turn on the contact form**: put her email in `SITE.email` in `data/works.js`. The first message triggers a confirmation email from formsubmit.co that she has to click once.
+**Contact and commission forms**: both send to `SITE.email` in `data/works.js` through formsubmit.co. The first message triggers a confirmation email that she has to click once.
+
+**Commissions**: `commission.html` takes requests for custom paintings, and every painting page links to it. The wording on painting pages is `SITE.commissionNote`.
 
 **Before launch**
 - Replace the sample paintings, prices and text (About, Shipping and returns).
-- Confirm or rewrite the sample sales claims at the top of `data/works.js` (signed, insured shipping, archival paper).
+- Confirm or rewrite the sample sales claims at the top of `data/works.js` (signed, insured shipping).
 - The brush strokes in `images/strokes/` are drawn stand-ins. Photos of five real strokes she paints on white card would look better.
 - Set `preview: false` in `data/works.js` to remove the "Preview site" strip.
 - Edit `robots.txt` so search engines are allowed in (it blocks them while the content is sample).
 
 ## Files
 
-- `index.html`, `paintings.html`, `work.html`, `about.html`, `contact.html`, `policies.html`: the pages
+- `index.html`, `paintings.html`, `work.html`, `about.html`, `commission.html`, `contact.html`, `policies.html`: the pages
 - `styles.css`: all styling, colors and sizes are named at the top
 - `script.js`: draws the pages from the catalog
 - `gallery.js`, `vendor/three.module.min.js`: the 3D gallery on the home page

@@ -14,16 +14,19 @@
     frame     optional 3D frame style: "charcoal" (default), "walnut", "self" (already framed),
               or "cutout" (carved wooden icon silhouette on transparent PNG)
     image     path to the photo, put photos in images/works/
+    photo     optional pixel width and height of the photo. Add it when the photo is not the
+              same shape as the real size, so the 3D gallery does not stretch the picture
     alt       one sentence describing the picture for people who cannot see it
     pigments  the five main paint colors in the piece, each with its name and color code.
               These are the swatches shown beside the painting, and the darkest one
               colors the buttons on that painting's page.
     story     a few sentences from the artist about the piece
     original  price in dollars, sold true or false, and the Stripe Payment Link
-              (remove the whole "original" block if only prints or requests are offered)
-    byRequest true if the original is not for direct sale, but can be painted again on request
-    prints    list of print sizes, each with a price and its own Stripe Payment Link
+              (a sold piece only needs { sold: true })
+              (remove the whole "original" block if the original was never for sale)
+    prints    list of prints, each with its paper (or canvas), size, price and own Stripe Payment Link
               (use [] if there are no prints)
+    printNote optional line shown under the print sizes
 
   NOTE: Artwork photos are real works by Mira K. Titles, dimensions, stories, and prices
   below are placeholders until confirmed with the artist.
@@ -31,8 +34,8 @@
 
 window.SITE = {
   artist: "Mira K",
-  // The contact form sends to this address through formsubmit.co. Leave "" until she has one.
-  email: "",
+  // The contact form sends to this address through formsubmit.co. 
+  email: "mira@mirakgallery.com",
   instagram: "",
   // true shows the preview strip at the top of every page. Set false once prices and details are confirmed.
   preview: true,
@@ -42,20 +45,20 @@ window.SITE = {
 
   // Short curatorial wall notes shown inside each 3D room.
   roomNotes: {
-    Landscapes: "Mountain meadows, quiet valleys, autumn ridges, and studio still lifes in oil and pastel from nature and memory.",
+    Landscapes: "Mountain meadows and quiet valleys in oil, from nature and memory.",
     Portraits: "Intimate portraits of cherished companions and family, rendered patiently in oil and pastel.",
     Icons: "Traditional Orthodox iconography in gold leaf, tempera, and oil on panel and canvas, including hand-carved wooden icon frames."
   },
 
   // SAMPLE SALES CLAIMS. Confirm each one with the artist or rewrite it before launch.
   originalNote: "One of a kind and signed by the artist.",
-  requestNote: "Not available for direct purchase — this piece can be painted again for you on request.",
+  commissionNote: "Have a painting of your own made by the artist. Tell her what you have in mind and she will reply with a price.",
   originalsBlurb: "Each original is the one and only. It is signed, packed by hand and shipped insured. Once it sells, it is gone.",
-  printsBlurb: "Many paintings also come as prints in a few sizes, made on heavy archival paper so the colors hold for decades."
+  printsBlurb: "Each print is created to bring the beauty and emotion of the original artwork into your space."
 };
 
 window.WORKS = [
-  /* ===================== LANDSCAPES & STUDIO (5 works) ===================== */
+  /* ===================== LANDSCAPES (1 work) ===================== */
   {
     id: "alpine-meadow-gate",
     title: "Open Gate to the Valley",
@@ -74,114 +77,27 @@ window.WORKS = [
       { name: "Alpine mist", hex: "#C0D5EC" }
     ],
     story: "Looking out beneath overhanging spruce boughs across a bright green pasture, a weathered wooden gate standing open beside a clear mountain stream.",
-    original: { price: 1800, sold: false, link: "" },
+    original: { sold: true },
     prints: [
-      { size: "9 x 12 in", price: 45, link: "" },
-      { size: "12 x 16 in", price: 75, link: "" },
-      { size: "18 x 24 in", price: 140, link: "" }
-    ]
-  },
-  {
-    id: "autumn-highland-meadow",
-    title: "Autumn Highland Meadow",
-    year: 2025,
-    subject: "Landscapes",
-    medium: "Pastel",
-    size: { w: 24, h: 18 },
-    frame: "charcoal",
-    image: "images/works/autumn-highland-meadow.jpg",
-    alt: "Wide autumn meadow glowing in rust red, amber, and green with white wildflowers in the foreground and pale mountains beyond.",
-    pigments: [
-      { name: "Burnt sienna", hex: "#7F472A" },
-      { name: "Vermilion ochre", hex: "#AA582F" },
-      { name: "Meadow olive", hex: "#93844A" },
-      { name: "Raw sienna", hex: "#C57947" },
-      { name: "Cerulean gray", hex: "#A5BED0" }
-    ],
-    story: "Late-season grasses turning fiery rust and gold across the high flats, bordered by pale wildflowers under a quiet mountain sky.",
-    byRequest: true,
-    prints: []
-  },
-  {
-    id: "mountain-cabin-peak",
-    title: "Cabin Beneath the Snow Peak",
-    year: 2025,
-    subject: "Landscapes",
-    medium: "Pastel",
-    size: { w: 24, h: 18 },
-    frame: "charcoal",
-    image: "images/works/mountain-cabin-peak.jpg",
-    alt: "A timber alpine cabin with a fenced yard on a flower-dotted green slope beneath a towering snow-dusted rock peak.",
-    pigments: [
-      { name: "Spruce green", hex: "#436334" },
-      { name: "Slate cerulean", hex: "#6D8C9D" },
-      { name: "Glacier blue", hex: "#7BA1B9" },
-      { name: "Alpine sky", hex: "#95B9CB" },
-      { name: "Snow tint", hex: "#B8D7E7" }
-    ],
-    story: "A small timber homestead perched along a steep wildflower pasture in the shadow of a granite massif.",
-    byRequest: true,
-    prints: []
-  },
-  {
-    id: "black-stallion-dusk",
-    title: "Black Stallion at Dusk",
-    year: 2025,
-    subject: "Landscapes",
-    medium: "Oil on canvas",
-    size: { w: 26, h: 18 },
-    frame: "charcoal",
-    image: "images/works/black-stallion-dusk.jpg",
-    alt: "A dark stallion with a flowing mane rearing across tall green meadow grass under a twilight blue and rose sky.",
-    pigments: [
-      { name: "Ivory black", hex: "#231E1C" },
-      { name: "Deep pasture", hex: "#3E462E" },
-      { name: "Olive green", hex: "#4C5635" },
-      { name: "Dusk slate", hex: "#66737D" },
-      { name: "Evening mauve", hex: "#8D8385" }
-    ],
-    story: "Painted with soft twilight light along the horizon as the horse breaks across open high grass.",
-    original: { price: 1500, sold: false, link: "" },
-    prints: [
-      { size: "14 x 10 in", price: 50, link: "" },
-      { size: "20 x 14 in", price: 95, link: "" }
-    ]
-  },
-  {
-    id: "still-life-demijohn",
-    title: "Still Life with Woven Demijohn",
-    year: 2025,
-    subject: "Landscapes",
-    medium: "Oil on canvas",
-    size: { w: 20, h: 16 },
-    frame: "walnut",
-    image: "images/works/still-life-demijohn.jpg",
-    alt: "Classical studio still life of a wicker-wrapped demijohn, dark wine bottle, leather-bound book, pears, apple, and dark grapes.",
-    pigments: [
-      { name: "Prussian grape", hex: "#2A4457" },
-      { name: "Claret umber", hex: "#68443E" },
-      { name: "Raw umber", hex: "#8B6F46" },
-      { name: "Wicker ochre", hex: "#B29558" },
-      { name: "Naples straw", hex: "#CABE8A" }
-    ],
-    story: "A traditional cellar-table study painted in warm chiaroscuro, balancing woven reed, dark glass, and late-autumn fruit.",
-    original: { price: 1250, sold: false, link: "" },
-    prints: [
-      { size: "10 x 8 in", price: 40, link: "" },
-      { size: "15 x 12 in", price: 70, link: "" }
+      { paper: "Museum-quality cotton paper", size: "11 x 14 in", price: 75, link: "" },
+      { paper: "Museum-quality cotton paper", size: "18 x 24 in", price: 165, link: "" },
+      { paper: "Premium canvas", size: "11 x 14 in", price: 150, link: "" },
+      { paper: "Premium canvas", size: "18 x 24 in", price: 300, link: "" },
+      { paper: "Premium canvas", size: "30 x 40 in", price: 550, link: "" }
     ]
   },
 
   /* ===================== PORTRAITS (4 works) ===================== */
   {
     id: "portrait-lavender-sling",
-    title: "Resting in Lavender",
+    title: "Gina",
     year: 2026,
     subject: "Portraits",
     medium: "Oil on canvas",
-    size: { w: 16, h: 19 },
+    size: { w: 20, h: 24 },
     frame: "charcoal",
     image: "images/works/portrait-lavender-sling.jpg",
+    photo: { w: 1200, h: 1400 },
     alt: "Oil portrait of a chestnut-and-cream dog resting its paws over a soft lavender sling against a misty gray-blue background.",
     pigments: [
       { name: "Burnt umber", hex: "#472C16" },
@@ -191,21 +107,19 @@ window.WORKS = [
       { name: "Warm cream", hex: "#D7C0AF" }
     ],
     story: "A 2026 oil portrait capturing a quiet, watchful expression and curled paws draped over a favorite carrier.",
-    original: { price: 950, sold: true, link: "" },
-    prints: [
-      { size: "8 x 10 in", price: 40, link: "" },
-      { size: "11 x 14 in", price: 65, link: "" }
-    ]
+    original: { sold: true },
+    prints: []
   },
   {
     id: "portrait-red-collar",
-    title: "Portrait in Red Collar",
+    title: "Puppy Gina",
     year: 2026,
     subject: "Portraits",
     medium: "Oil on canvas",
-    size: { w: 14, h: 20 },
+    size: { w: 12, h: 16 },
     frame: "charcoal",
     image: "images/works/portrait-red-collar.jpg",
+    photo: { w: 1106, h: 1574 },
     alt: "Detailed oil portrait of a fluffy chestnut-and-white dog wearing a red collar against a cool slate-blue studio background.",
     pigments: [
       { name: "Chestnut umber", hex: "#5B3220" },
@@ -215,11 +129,8 @@ window.WORKS = [
       { name: "Ivory wool", hex: "#D3C1AA" }
     ],
     story: "Painted with fine layered brushwork to capture every curled lock of fur and the warm light in dark brown eyes.",
-    original: { price: 900, sold: true, link: "" },
-    prints: [
-      { size: "8 x 10 in", price: 40, link: "" },
-      { size: "11 x 14 in", price: 65, link: "" }
-    ]
+    original: { sold: true },
+    prints: []
   },
   {
     id: "portrait-white-tee",
@@ -239,7 +150,6 @@ window.WORKS = [
       { name: "Light sienna", hex: "#B99C8B" }
     ],
     story: "An intimate portrait study focused on gentle skin tones and calm studio light.",
-    byRequest: true,
     prints: []
   },
   {
@@ -260,21 +170,21 @@ window.WORKS = [
       { name: "Pale azure", hex: "#9CB6D0" }
     ],
     story: "Built in cool slate blues and warm flesh tones to echo the clarity of the sitter's gaze.",
-    byRequest: true,
     prints: []
   },
 
   /* ===================== ICONS (7 works) ===================== */
   {
     id: "christ-pantocrator",
-    title: "Christ Pantocrator",
+    title: "Christ",
     year: 2025,
     subject: "Icons",
     medium: "Egg tempera and gold leaf on carved wood panel",
-    size: { w: 16, h: 22 },
+    size: { w: 18, h: 24 },
     frame: "cutout",
     image: "images/works/christ-pantocrator.png",
-    alt: "Orthodox icon of Christ Pantocrator holding the open Gospel on burnished gold leaf, framed in a hand-carved arched oak wood frame with braided knotwork and spiral columns.",
+    photo: { w: 1122, h: 1550 },
+    alt: "Orthodox icon of Christ holding the open Gospel on burnished gold leaf, framed in a hand-carved arched oak wood frame with braided knotwork and spiral columns.",
     pigments: [
       { name: "Byzantine blue", hex: "#284B60" },
       { name: "Carved walnut", hex: "#634637" },
@@ -282,8 +192,8 @@ window.WORKS = [
       { name: "Gold ochre", hex: "#E0AE63" },
       { name: "23k gold leaf", hex: "#F6DB87" }
     ],
-    story: "Christ Pantocrator painted in traditional Byzantine layers over genuine gold leaf, set into a hand-carved arched wooden iconostasis frame.",
-    byRequest: true,
+    story: "Christ painted in traditional Byzantine layers over genuine gold leaf, set into a hand-carved arched wooden iconostasis frame.",
+    original: { sold: true },
     prints: []
   },
   {
@@ -291,11 +201,11 @@ window.WORKS = [
     title: "Theotokos and Christ Child",
     year: 2026,
     subject: "Icons",
-    medium: "Oil and gold accents on canvas, antique gilt frame",
+    medium: "Oil on canvas",
     size: { w: 18, h: 24 },
     frame: "self",
     image: "images/works/theotokos-and-christ.jpg",
-    alt: "Icon of the Mother of God holding the Christ Child in a deep crimson mantle with gold filigree against a radiant blue halo, in a carved antique gold frame.",
+    alt: "Icon of the Mother of God holding the Christ Child in a deep crimson mantle with golden embroidery against a radiant blue halo, in a carved antique gold frame.",
     pigments: [
       { name: "Deep cerulean", hex: "#0C5679" },
       { name: "Maphorion crimson", hex: "#6B2223" },
@@ -304,9 +214,14 @@ window.WORKS = [
       { name: "Warm ochre", hex: "#C69A79" }
     ],
     story: "The Mother of God and Christ Child illuminated by a radiant sky-blue aureole, pearl-beaded crowns, and gold-embroidered drapery.",
-    byRequest: true,
+    original: { sold: true },
+    printNote: "The frame in the photo is not included.",
     prints: [
-      { size: "12 x 16 in", price: 65, link: "" }
+      { paper: "Museum-quality cotton paper", size: "11 x 14 in", price: 75, link: "" },
+      { paper: "Museum-quality cotton paper", size: "18 x 24 in", price: 165, link: "" },
+      { paper: "Premium canvas", size: "11 x 14 in", price: 150, link: "" },
+      { paper: "Premium canvas", size: "18 x 24 in", price: 300, link: "" },
+      { paper: "Premium canvas", size: "30 x 40 in", price: 550, link: "" }
     ]
   },
   {
@@ -327,7 +242,7 @@ window.WORKS = [
       { name: "Chalk white", hex: "#DDE6EA" }
     ],
     story: "Inspired by the celebrated 13th-century White Angel fresco of Mileševa Monastery, painted in crisp luminous whites, ochre masonry, and deep fresco blue.",
-    byRequest: true,
+    original: { sold: true },
     prints: []
   },
   {
@@ -348,7 +263,7 @@ window.WORKS = [
       { name: "Pale gold leaf", hex: "#F9F6CA" }
     ],
     story: "Archangel Michael rendered in luminous crimson and gold leaf, framed within a hand-carved walnut grape-and-vine crest.",
-    byRequest: true,
+    original: { sold: true },
     prints: []
   },
   {
@@ -356,10 +271,11 @@ window.WORKS = [
     title: "St. Nicholas the Wonderworker",
     year: 2024,
     subject: "Icons",
-    medium: "Egg tempera and gold leaf on wood panel",
-    size: { w: 12, h: 18 },
+    medium: "Oil on canvas",
+    size: { w: 18, h: 24 },
     frame: "walnut",
     image: "images/works/saint-nicholas.jpg",
+    photo: { w: 574, h: 868 },
     alt: "Traditional Serbian Orthodox icon of St. Nicholas wearing a white omophorion with black crosses and deep burgundy vestments on a warm gold ground.",
     pigments: [
       { name: "Burgundy red", hex: "#61342F" },
@@ -368,8 +284,8 @@ window.WORKS = [
       { name: "Icon gold", hex: "#CD9A38" },
       { name: "Omophorion chalk", hex: "#C8C0BC" }
     ],
-    story: "St. Nicholas holding the jeweled Gospel book, built in fine translucent glazes over a luminous warm gold panel.",
-    byRequest: true,
+    story: "St. Nicholas holding the jeweled Gospel book, built in fine translucent glazes over a luminous warm gold ground.",
+    original: { sold: true },
     prints: []
   },
   {
@@ -377,11 +293,12 @@ window.WORKS = [
     title: "St. John the Baptist",
     year: 2024,
     subject: "Icons",
-    medium: "Egg tempera and gold leaf on wood panel",
-    size: { w: 12, h: 20 },
+    medium: "Oil on canvas",
+    size: { w: 18, h: 24 },
     frame: "walnut",
     image: "images/works/saint-john-the-baptist.jpg",
-    alt: "Orthodox icon of St. John the Baptist holding a scroll and cross staff in cobalt blue and burnt orange drapery against burnished gold leaf.",
+    photo: { w: 548, h: 926 },
+    alt: "Orthodox icon of St. John the Baptist holding a scroll and cross staff in cobalt blue and burnt orange drapery against a golden background.",
     pigments: [
       { name: "Ultramarine deep", hex: "#083D7D" },
       { name: "Burnt umber", hex: "#624949" },
@@ -390,7 +307,7 @@ window.WORKS = [
       { name: "Gold highlight", hex: "#C6C39F" }
     ],
     story: "St. John the Forerunner holding the inscribed scroll of repentance, uniting deep ultramarine folds with warm terracotta highlights.",
-    byRequest: true,
+    original: { sold: true },
     prints: []
   },
   {
@@ -411,7 +328,6 @@ window.WORKS = [
       { name: "Steed ivory", hex: "#C9C0B6" }
     ],
     story: "A dramatic narrative icon of St. George on a white charger emerging against stormy skies and rocky cliffs.",
-    byRequest: true,
     prints: []
   }
 ];

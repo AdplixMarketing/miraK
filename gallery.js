@@ -223,8 +223,12 @@ async function start() {
   const side = i => ({ lx: cx(i) - W / 2 + (i === 0 ? 0 : T / 2), rx: cx(i) + W / 2 - (i === n - 1 ? 0 : T / 2) });
   ROOMS.forEach((r, i) => {
     const c = cx(i), zs = DOOR_W / 2 + seg / 2, { lx, rx } = side(i);
-    const add = (work, pos, normal, wall, u) =>
-      hangs.push({ work, pos, normal, wall, u, room: i, w: work.size.w * INCH, h: work.size.h * INCH });
+    const add = (work, pos, normal, wall, u) => {
+      /* a photo of a different shape than the real size is fitted inside it, never stretched */
+      const { size, photo } = work, k = photo ? Math.min(size.w / photo.w, size.h / photo.h) : 1;
+      const { w, h } = photo || size;
+      hangs.push({ work, pos, normal, wall, u, room: i, w: w * k * INCH, h: h * k * INCH });
+    };
     const back = r.works.slice(0, 3), rest = r.works.slice(3);
     const span = back.length === 2 ? 3.2 : Math.min(2.95, (W - 1.8) / back.length);
     back.forEach((w, k) => {
@@ -586,7 +590,7 @@ async function start() {
       const note = wallTypography([
         { text: r.name, px: 44, weight: 600, lh: 54, gap: 14 },
         { text: SITE.roomNotes[r.name], px: 26, weight: 400, lh: 40, alpha: 0.78, wrap: true, gap: 22 },
-        { text: (SITE.artist || 'Mira K') + '  ·  Originals, prints & works by request', px: 20, weight: 500, alpha: 0.5 }
+        { text: (SITE.artist || 'Mira K') + '  ·  Originals, prints & commissions', px: 20, weight: 500, alpha: 0.5 }
       ], { widthM: 4.1, maxHeightM: 1.55, align: 'center' });
       note.position.set(c, HANG + 0.06, D / 2 - 0.008);
       note.rotation.y = Math.PI;
@@ -668,9 +672,7 @@ async function start() {
     g.fillStyle = '#535855'; g.font = '400 25px "Bricolage Grotesque", sans-serif';
     const statusLine = work.original
       ? (work.original.sold ? 'Original sold' : 'Original ' + money(work.original.price))
-      : work.byRequest
-        ? (work.prints && work.prints.length ? 'By request · Prints available' : 'Painted by request')
-        : '';
+      : '';
     [
       work.medium,
       work.size.w + ' × ' + work.size.h + ' in, ' + work.year,
@@ -966,7 +968,6 @@ async function start() {
   function priceLines(w) {
     const out = [], prints = (w.prints || []).map(p => p.price);
     if (w.original) out.push(w.original.sold ? 'Original sold' : 'Original ' + money(w.original.price));
-    else if (w.byRequest) out.push('Painted by request');
     if (prints.length) out.push('Prints from ' + money(Math.min(...prints)));
     return out;
   }
@@ -995,7 +996,7 @@ async function start() {
     priceLines(w).forEach(t => {
       const d = document.createElement('div');
       d.textContent = t;
-      if (/sold|request/i.test(t)) d.className = 'sold';
+      if (/sold/i.test(t)) d.className = 'sold';
       priceBox.appendChild(d);
     });
 
