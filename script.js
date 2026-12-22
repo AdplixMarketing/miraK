@@ -230,13 +230,18 @@
       if (!ok) { status.textContent = ''; var bad = $('[aria-invalid="true"]', form); if (bad) bad.focus(); return; }
       if (form.elements.website.value) return; /* spam trap */
       if (!SITE.email) { status.className = 'form-status is-error'; status.textContent = 'Messages cannot be sent from this page yet. Please check back soon.'; return; }
-      var btn = $('button', form); btn.disabled = true; var label = btn.textContent; btn.textContent = 'Sending';
+      var btn = $('button', form), label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending';
+      var mail = '<a href="mailto:' + esc(SITE.email) + '">' + esc(SITE.email) + '</a>';
+      status.textContent = '';
+      var slow = setTimeout(function () { status.innerHTML = 'This is taking longer than usual. Please keep this page open. If it does not finish, email ' + mail + '.'; }, 10000);
       fetch('https://formsubmit.co/ajax/' + encodeURIComponent(SITE.email), {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(body)
-      }).then(function (r) { if (!r.ok) throw new Error(); form.reset(); status.textContent = 'Message sent. You will get a reply by email.'; })
-        .catch(function () { status.className = 'form-status is-error'; status.textContent = 'The message did not send. Check your connection and send it again.'; })
-        .then(function () { btn.disabled = false; btn.textContent = label; });
+      }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+        /* FormSubmit answers 200 even when it refuses a message, so read its own success flag */
+        .then(function (d) { if (String(d.success) !== 'true') throw new Error(); form.reset(); status.textContent = 'Message sent. You will get a reply by email.'; })
+        .catch(function () { status.className = 'form-status is-error'; status.innerHTML = 'The message did not send. Please try again, or email ' + mail + '.'; })
+        .then(function () { clearTimeout(slow); btn.disabled = false; btn.textContent = label; });
     });
   }
   watch();
