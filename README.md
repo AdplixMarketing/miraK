@@ -22,6 +22,8 @@ Everything about the paintings lives in one file: `data/works.js`. The top of th
 2. Paste the link into `link` for the original or for a print size.
 Until a link is pasted in, the button says "Ask to buy" and opens the contact form with the piece filled in.
 
+**Keep Google up to date**: when you add or remove a painting, add or remove its line in `sitemap.xml`.
+
 **Mark an original as sold**: change `sold: false` to `sold: true`.
 
 **Contact and commission forms**: both send to `SITE.email` in `data/works.js` through formsubmit.co. The first message triggers a confirmation email that she has to click once.
