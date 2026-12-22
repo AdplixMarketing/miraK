@@ -28,8 +28,6 @@
               (use [] if there are no prints)
     printNote optional line shown under the print sizes
 
-  NOTE: Artwork photos are real works by Mira K. Titles, dimensions, stories, and prices
-  below are placeholders until confirmed with the artist.
 */
 
 window.SITE = {
@@ -37,8 +35,6 @@ window.SITE = {
   // The contact form sends to this address through formsubmit.co. 
   email: "mira@mirakgallery.com",
   instagram: "",
-  // true shows the preview strip at the top of every page. Set false once prices and details are confirmed.
-  preview: true,
 
   // The rooms of the 3D gallery on the home page, in walking order.
   rooms: ["Landscapes", "Portraits", "Icons"],

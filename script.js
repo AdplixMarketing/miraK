@@ -77,7 +77,6 @@
 
   /* shared chrome */
   Array.prototype.forEach.call(document.querySelectorAll('[data-artist]'), function (el) { if (SITE.artist) el.textContent = SITE.artist; });
-  var strip = $('.preview'); if (strip && SITE.preview) strip.hidden = false;
   var ig = $('[data-instagram]'); if (ig && SITE.instagram) { ig.href = SITE.instagram; ig.hidden = false; }
   var yr = $('[data-year]'); if (yr) yr.textContent = new Date().getFullYear();
 

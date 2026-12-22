@@ -28,12 +28,10 @@ Until a link is pasted in, the button says "Ask to buy" and opens the contact fo
 
 **Commissions**: `commission.html` takes requests for custom paintings, and every painting page links to it. The wording on painting pages is `SITE.commissionNote`.
 
-**Before launch**
+**Still to do**
 - Replace the sample paintings, prices and text (About, Shipping and returns).
 - Confirm or rewrite the sample sales claims at the top of `data/works.js` (signed, insured shipping).
 - The brush strokes in `images/strokes/` are drawn stand-ins. Photos of five real strokes she paints on white card would look better.
-- Set `preview: false` in `data/works.js` to remove the "Preview site" strip.
-- Edit `robots.txt` so search engines are allowed in (it blocks them while the content is sample).
 
 ## Files
 
